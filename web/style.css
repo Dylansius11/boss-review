@@ -1,0 +1,42 @@
+@font-face { font-family: Geist; src: url(fonts/Geist.ttf); font-weight: 100 900 }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/JetBrainsMono.ttf); font-weight: 100 800 }
+:root { color-scheme: dark; --ink: #f8f9fb; --soft: #a9acb8; --pink: #ff5ccb; --cyan: #6fe0ff; --line: #2b2540 }
+* { box-sizing: border-box; margin: 0 }
+body { min-height: 100dvh; background: #07050d radial-gradient(90vw 70vh at 18% 110%, #3a0d4d 0, transparent 70%); color: var(--ink); font: 500 17px/1.5 Geist, "Segoe UI", sans-serif }
+main { min-height: 100dvh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 76px); padding: 24px }
+#screen { position: relative; height: min(92dvh, 1000px); aspect-ratio: 4 / 5; max-width: 100%; cursor: pointer }
+#screen canvas { width: 100%; height: 100%; object-fit: contain; border-radius: 18px; display: block; background: #000; box-shadow: 0 30px 120px #a12bff33 }
+#play { position: absolute; left: 50%; bottom: 14%; translate: -50% 0; width: 92px; height: 92px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; transition: scale .2s, opacity .2s }
+#play:hover { scale: 1.07 }
+#play svg { width: 44px; margin: 0 auto; display: block; fill: #0a0712 }
+#play .pause, .playing #play .play { display: none }
+.playing #play .pause { display: inline }
+.playing:not(:hover) #play:not(:focus-visible), .exporting #play { opacity: 0; pointer-events: none }
+section { width: min(400px, 100%); display: grid; gap: 18px }
+h1 { font-size: clamp(38px, 4.4vw, 56px); font-weight: 820; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance }
+#verdict { color: var(--soft); font-size: 19px }
+#verdict b { color: var(--ink); font-weight: 700 }
+label { display: block }
+.pick { display: flex; align-items: center; gap: 16px; padding: 14px; border: 1.5px dashed var(--line); border-radius: 16px; cursor: pointer; transition: border-color .2s }
+.pick:hover, .drop .pick { border-color: var(--pink) }
+.pick input { position: absolute; opacity: 0; pointer-events: none }
+.pick canvas { width: 60px; height: 60px; image-rendering: pixelated; border-radius: 12px; background: #1b1430 }
+.pick b, .pick small { display: block }
+.pick small, .name span { color: var(--soft); font-size: 15px }
+.name input { width: 100%; margin-top: 6px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: #0f0b1a; color: var(--ink); font: 560 17px "JetBrains Mono", monospace }
+.row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px }
+button { font: inherit; color: inherit }
+.row button { position: relative; overflow: hidden; padding: 15px 18px; border: 1.5px solid var(--line); border-radius: 14px; background: #140e22; font-weight: 700; cursor: pointer }
+.row button:hover { border-color: var(--pink) }
+.row .main { border-color: transparent; background: var(--ink); color: #0a0712 }
+.main i { position: absolute; inset: 0; width: 0; background: var(--pink) }
+.main span { position: relative; font-variant-numeric: tabular-nums }
+.quiet { justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--cyan); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #6fe0ff66 }
+:is(button, .name input):focus-visible, .pick:focus-within { outline: 3px solid var(--cyan); outline-offset: 3px }
+button:disabled { opacity: .45; cursor: default }
+#note { min-height: 1.5em; color: var(--soft); font-size: 15px }
+#note.bad { color: #ff9ab8 }
+footer { color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); padding-top: 16px }
+@media (max-width: 860px) { #screen { height: auto; width: min(100%, 520px) } }
+@media (max-width: 600px) { #play { width: 64px; height: 64px } #play svg { width: 32px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

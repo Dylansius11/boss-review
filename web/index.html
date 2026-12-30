@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your agents reviewed you</title>
+<link rel="icon" href="logos/omp.png">
+<link rel="stylesheet" href="style.css">
+<main>
+  <figure id="screen"><canvas width="1080" height="1350" aria-label="The film of your review"></canvas><button id="play" aria-label="Play the film" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4.5v15l13-7.5z"/><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button></figure>
+  <section>
+    <h1>Your agents<br>reviewed you.</h1>
+    <p id="verdict"><b></b><br><span></span></p>
+    <label class="pick" id="pick"><input type="file" id="picture" accept="image/*" disabled><canvas id="face" width="32" height="32" aria-hidden="true"></canvas><span><b>Put your face on the orca</b><small>Drop a profile picture here, or click</small></span></label>
+    <label class="name"><span>Your handle</span><input id="handle" placeholder="@you" maxlength="24" autocomplete="off" spellcheck="false" disabled></label>
+    <div class="row"><button id="film" class="main" disabled><i></i><span>Save the film</span></button><button id="card" disabled>Save the card</button></div>
+    <button id="copy" class="quiet" disabled>Copy a line to post with it</button>
+    <p id="note" role="status"></p>
+    <footer>Made on this computer from counters OMP already keeps. Nothing is uploaded.</footer>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</html>

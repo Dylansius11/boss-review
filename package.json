@@ -1,0 +1,16 @@
+{
+  "name": "boss-review",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "boss-review": "./bin.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "files": ["bin.js", "read.js", "test.js", "web/"]
+}
